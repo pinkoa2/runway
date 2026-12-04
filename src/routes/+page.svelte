@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { t } from '$lib/i18n';
 	import Seo from '$lib/Seo.svelte';
+	import Footer from '$lib/Footer.svelte';
 	import { jsonLd, person } from '$lib/schema';
 </script>
 
@@ -23,11 +24,12 @@
 	</div>
 
 	<div class="bio-side">
-		<!-- First screen: who she is, and the one thing most visitors came for. -->
+		<!-- First screen: who she is, and the one thing most visitors came for.
+		     Actions come before the bio so "Cello lessons" lands on a phone's first screen;
+		     on desktop the bio is shown first (see the order rules below). -->
 		<section class="hero">
 			<h1 class="name">{$t.name}</h1>
 			<p class="title">{$t.title}</p>
-			<p class="intro">{$t.intro}</p>
 
 			<nav class="actions">
 				<a href="/educator" class="btn btn-primary">{$t.homeLessons}</a>
@@ -36,10 +38,13 @@
 					<a href="/contact" class="btn">{$t.contactMe}</a>
 				</div>
 			</nav>
+
+			<p class="intro">{$t.intro}</p>
 		</section>
 
 		<!-- Below the fold: a doorway into teaching. -->
 		<section class="teaching" aria-labelledby="teaching-heading">
+			<span class="strings" aria-hidden="true"></span>
 			<h2 id="teaching-heading">{$t.edu.headline}</h2>
 			<p class="teaching-body">{$t.edu.tagline} {$t.edu.lessonsIntro}</p>
 			<a href="/educator" class="more">
@@ -49,6 +54,10 @@
 				</svg>
 			</a>
 		</section>
+
+		<div class="end">
+			<Footer />
+		</div>
 	</div>
 </main>
 
@@ -83,11 +92,12 @@
 	.bio-side {
 		display: flex;
 		flex-direction: column;
-		padding: 2.25rem 1.5rem 3.5rem;
+		padding: 2.25rem 1.5rem 1.5rem;
 	}
 
 	.hero,
-	.teaching {
+	.teaching,
+	.end {
 		max-width: 580px;
 		width: 100%;
 		margin: 0 auto;
@@ -112,9 +122,14 @@
 		color: var(--accent-soft);
 	}
 
+	/* Wide tracking is for Latin caps; Chinese needs only a breath of it. */
+	.title:lang(zh-Hant) {
+		letter-spacing: 0.08em;
+	}
+
 	.intro {
-		margin-top: 1.5rem;
-		padding-top: 1.5rem;
+		margin-top: 2.25rem;
+		padding-top: 1.75rem;
 		border-top: 1px solid var(--color-4);
 		font-size: 1.05rem;
 		line-height: 1.75;
@@ -123,7 +138,7 @@
 	}
 
 	.actions {
-		margin-top: 2rem;
+		margin-top: 1.5rem;
 		display: flex;
 		flex-direction: column;
 		gap: 0.75rem;
@@ -141,23 +156,15 @@
 	}
 
 	/* --- Teaching doorway --- */
-	/* A short rule marks the turn from who she is to how she teaches. */
+	/* The strings mark the turn from who she is to how she teaches. */
 	.teaching {
 		margin-top: 4rem;
-		padding-top: 2.5rem;
 		display: flex;
 		flex-direction: column;
-		position: relative;
 	}
 
-	.teaching::before {
-		content: '';
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 3rem;
-		height: 1.5px;
-		background: var(--color-3);
+	.teaching .strings {
+		margin-bottom: 2rem;
 	}
 
 	h2 {
@@ -234,7 +241,7 @@
 
 		.bio-side {
 			width: 50%;
-			padding: 0 3rem 6rem;
+			padding: 0 3rem 2rem;
 		}
 
 		/* The intro owns the first screen, centred against the photo. */
@@ -253,7 +260,15 @@
 			font-size: 1rem;
 		}
 
+		/* Desktop has room for the bio on the first screen, so it reads before the actions. */
+		.intro {
+			order: 1;
+			margin-top: 1.75rem;
+		}
+
 		.actions {
+			order: 2;
+			margin-top: 2.25rem;
 			flex-direction: row;
 			flex-wrap: wrap;
 			align-items: center;

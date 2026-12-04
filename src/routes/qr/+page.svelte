@@ -11,7 +11,7 @@
 
 <main>
 	<div class="card">
-		<p class="name">{$t.name}</p>
+		<h1 class="name">{$t.name}</h1>
 		<p class="tagline">{$t.qrTagline}</p>
 		<img src="/qr-code.svg" alt={$t.qrAlt} width="280" height="280" />
 		<p class="url">tingcellostudio.org</p>
@@ -46,13 +46,11 @@
 		background: var(--surface);
 		border: 1px solid var(--color-3);
 		border-radius: 16px;
-		box-shadow: var(--shadow);
 	}
 
+	/* Same display face as the name on every other page. */
 	.name {
-		font-size: 1.6rem;
-		font-weight: 700;
-		letter-spacing: -0.02em;
+		font-size: 2.1rem;
 		color: var(--accent);
 	}
 
@@ -62,6 +60,10 @@
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
 		color: var(--accent-soft);
+	}
+
+	.tagline:lang(zh-Hant) {
+		letter-spacing: 0.06em;
 	}
 
 	img {

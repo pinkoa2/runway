@@ -8,7 +8,8 @@ const STORAGE_KEY = 'lang';
 
 /**
  * Restore the visitor's language after hydration: a saved choice wins,
- * otherwise follow the browser (any zh-* locale → Mandarin). Then persist
+ * otherwise follow the browser's first preference we support (zh-* → Mandarin,
+ * en-* → English; anything else falls back to English). Then persist
  * every change. Pages are prerendered in English, so this must run client-side.
  */
 export function initLang() {
@@ -20,7 +21,8 @@ export function initLang() {
 		/* storage blocked (private mode) — fall through to browser language */
 	}
 	if (!initial) {
-		initial = navigator.languages?.some((l) => l.toLowerCase().startsWith('zh')) ? 'zh' : 'en';
+		const preferred = (navigator.languages ?? [navigator.language]).find((l) => /^(zh|en)\b/i.test(l));
+		initial = preferred?.toLowerCase().startsWith('zh') ? 'zh' : 'en';
 	}
 	lang.set(initial);
 
@@ -96,16 +98,16 @@ const translations = {
 		qrCode: 'QR Code',
 		qrAlt: 'QR code linking to tingcellostudio.org',
 		portraitAlt: 'Ting-Chen Chen seated with her cello, bow in hand',
-		aboutPlaceholder: 'More coming soon.',
 		menuOpen: 'Open menu',
 		menuClose: 'Close menu',
-		switchLang: 'Switch to Mandarin',
 		doodle: 'click me',
 		notFoundTitle: 'Page not found',
 		notFoundBody: "This page doesn't exist — it may have moved.",
 		errorTitle: 'Something went wrong',
 		errorBody: 'Please try again in a moment.',
 		backHome: 'Back to home',
+		footerSignoff: "Let's make music together.",
+		aboutPlaceholder: 'More coming soon.',
 
 		meta: {
 			site: 'Ting-Chen Chen · Cellist',
@@ -118,9 +120,9 @@ const translations = {
 		},
 
 		edu: {
-			eyebrow: 'Teaching Philosophy',
 			headline: 'Music, woven into the fabric of life.',
 			tagline: 'A space to listen, to discover, and to grow together through music.',
+			heroLink: 'Ask about lessons',
 
 			valuesHeading: 'Core Values',
 			values: [
@@ -181,7 +183,7 @@ const translations = {
 
 			ctaHeading: 'Interested in lessons?',
 			ctaBody: 'Get in touch to ask about availability or arrange a trial lesson.',
-			ctaButton: 'Contact Me',
+			ctaButton: 'Ask about a trial lesson',
 		},
 	},
 	zh: {
@@ -242,16 +244,16 @@ const translations = {
 		qrCode: 'QR Code',
 		qrAlt: '連結至 tingcellostudio.org 的 QR Code',
 		portraitAlt: '陳婷辰手持琴弓，與大提琴合影',
-		aboutPlaceholder: '更多內容即將推出。',
 		menuOpen: '開啟選單',
 		menuClose: '關閉選單',
-		switchLang: 'Switch to English',
 		doodle: '點我',
 		notFoundTitle: '找不到頁面',
 		notFoundBody: '這個頁面不存在，可能已經移動。',
 		errorTitle: '發生錯誤',
 		errorBody: '請稍後再試一次。',
 		backHome: '回到主頁',
+		footerSignoff: '一起來玩音樂吧。',
+		aboutPlaceholder: '更多內容即將推出。',
 
 		meta: {
 			site: '陳婷辰 · 大提琴演奏家',
@@ -264,9 +266,9 @@ const translations = {
 		},
 
 		edu: {
-			eyebrow: '教學理念',
 			headline: '音樂，交織於生活之中。',
 			tagline: '在音樂裡聆聽、探索、玩樂，並一同成長。',
+			heroLink: '詢問課程',
 
 			valuesHeading: '核心價值',
 			values: [
@@ -327,7 +329,7 @@ const translations = {
 
 			ctaHeading: '有興趣上課嗎？',
 			ctaBody: '歡迎與我聯繫，詢問時段或安排體驗課。',
-			ctaButton: '聯繫我',
+			ctaButton: '詢問體驗課',
 		},
 	},
 } as const;

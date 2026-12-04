@@ -5,7 +5,6 @@
 	import { page } from '$app/state';
 	import favicon from '$lib/assets/favicon.svg';
 	import { lang, t, initLang } from '$lib/i18n';
-	import Footer from '$lib/Footer.svelte';
 
 	let { children } = $props();
 
@@ -15,6 +14,11 @@
 	// Hidden until mount so returning visitors never see it flash in.
 	let showHint = $state(false);
 	let menuBtn: HTMLButtonElement;
+	let scrollY = $state(0);
+	// The doodle would sit on top of scrolling text, so it only shows at the top of the page.
+	let scrolled = $derived(scrollY > 8);
+	// The hint only belongs at the top of real pages, not on the QR card or an error.
+	let hintHere = $derived(!scrolled && !page.error && page.url.pathname !== '/qr');
 	const linkEls: HTMLAnchorElement[] = [];
 
 	const links = [
@@ -120,6 +124,7 @@
 </script>
 
 <svelte:window
+	bind:scrollY
 	onkeydown={(e) => {
 		if (e.key === 'Escape') closeMenu();
 	}}
@@ -135,16 +140,13 @@
 </svelte:head>
 
 <header>
-	<button
-		class="pill lang-toggle"
-		onclick={() => lang.update((l) => (l === 'en' ? 'zh' : 'en'))}
-		aria-label={$t.switchLang}
-	>
+	<!-- Named by its visible text, in its own language, so voice control can say what it sees. -->
+	<button class="pill lang-toggle" onclick={() => lang.update((l) => (l === 'en' ? 'zh' : 'en'))}>
 		{#if $lang === 'en'}<span lang="zh-Hant">中文</span>{:else}<span lang="en">English</span>{/if}
 	</button>
 
 	<div class="menu-wrap">
-		{#if showHint && !menuOpen}
+		{#if showHint && hintHere && !menuOpen}
 			<div class="doodle" aria-hidden="true">
 				<span class="doodle-text">{$t.doodle}</span>
 				<svg width="70" height="45" viewBox="0 0 55 35" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -200,12 +202,9 @@
 {/if}
 
 <!-- Page content is inert while the menu is open, which also keeps Tab inside header + menu. -->
+<!-- Each page renders its own <Footer /> inside its content column. -->
 <div class="page" inert={menuOpen}>
 	{@render children()}
-	<!-- Contact shows its own direct channels; the footer would repeat them. -->
-	{#if !page.url.pathname.startsWith('/contact')}
-		<Footer />
-	{/if}
 </div>
 
 <style>
@@ -224,6 +223,12 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
+		/* Only the buttons take taps; the empty band between them lets touches reach the page. */
+		pointer-events: none;
+	}
+
+	header > * {
+		pointer-events: auto;
 	}
 
 	.menu-wrap {
@@ -238,7 +243,7 @@
 		gap: 0.35rem;
 		color: var(--accent);
 		/* Soft light halo so the hand-drawn hint stays legible over photos. */
-		filter: drop-shadow(0 0 2px rgba(223, 232, 238, 0.95)) drop-shadow(0 0 6px rgba(223, 232, 238, 0.8));
+		filter: drop-shadow(0 0 2px color-mix(in srgb, var(--color-5) 95%, transparent)) drop-shadow(0 0 6px color-mix(in srgb, var(--color-5) 80%, transparent));
 		animation: doodle-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
 	}
 
@@ -319,7 +324,7 @@
 		position: fixed;
 		inset: 0;
 		z-index: 99;
-		background: rgba(223, 232, 238, 0.97);
+		background: color-mix(in srgb, var(--color-5) 97%, transparent);
 		display: flex;
 		align-items: center;
 		justify-content: center;

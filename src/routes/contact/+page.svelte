@@ -131,6 +131,7 @@
 	</div>
 
 	<section class="direct" aria-labelledby="direct-heading">
+		<span class="strings" aria-hidden="true"></span>
 		<h2 id="direct-heading">{$t.contactDirect}</h2>
 		<ul>
 			<li>
@@ -237,7 +238,8 @@
 		font-family: inherit;
 		font-size: 1.05rem;
 		padding: 0.75rem 0.9rem;
-		border: 1px solid var(--color-3);
+		/* Field edges need 3:1 against the white fill (WCAG 1.4.11): --color-1 is 3.7:1. */
+		border: 1px solid var(--color-1);
 		border-radius: 10px;
 		background: var(--surface);
 		color: var(--text);
@@ -252,7 +254,7 @@
 
 	input:not([type='radio']):hover,
 	textarea:hover {
-		border-color: var(--color-2);
+		border-color: var(--accent-soft);
 	}
 
 	input:not([type='radio']):focus-visible,
@@ -301,7 +303,7 @@
 		gap: 0.85rem;
 		min-height: 52px;
 		padding: 0.6rem 1rem;
-		border: 1px solid var(--color-3);
+		border: 1px solid var(--color-1);
 		border-radius: 12px;
 		background: var(--surface);
 		font-size: 1.05rem;
@@ -313,7 +315,7 @@
 		flex-shrink: 0;
 		width: 18px;
 		height: 18px;
-		border: 1.5px solid var(--color-2);
+		border: 1.5px solid var(--color-1);
 		border-radius: 50%;
 		display: grid;
 		place-items: center;
@@ -331,7 +333,7 @@
 	}
 
 	.topic:hover .topic-face {
-		border-color: var(--color-1);
+		border-color: var(--accent-soft);
 	}
 
 	.topic input:checked + .topic-face {
@@ -384,19 +386,26 @@
 		min-width: 0;
 	}
 
+	/* Every group has three answers: an even row of three, so a long label wraps
+	   inside its own segment instead of pushing the last one onto a line alone. */
 	.chips {
-		display: flex;
-		flex-wrap: wrap;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
 		gap: 0.5rem;
 	}
 
 	.chip span {
-		display: inline-flex;
+		display: flex;
 		align-items: center;
-		min-height: 44px;
-		padding: 0 1rem;
-		border: 1px solid var(--color-3);
-		border-radius: 999px;
+		justify-content: center;
+		height: 100%;
+		min-height: 48px;
+		padding: 0.4rem 0.6rem;
+		border: 1px solid var(--color-1);
+		border-radius: 12px;
+		text-align: center;
+		line-height: 1.25;
+		text-wrap: balance;
 		background: var(--surface);
 		font-size: 0.95rem;
 		color: var(--text-soft);
@@ -504,19 +513,11 @@
 	/* --- Direct channels --- */
 	.direct {
 		grid-area: direct;
-		position: relative;
-		padding-top: 2rem;
 	}
 
-	/* Same short rule the home page uses to mark a turn. */
-	.direct::before {
-		content: '';
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 3rem;
-		height: 1.5px;
-		background: var(--color-3);
+	/* The same strings divider the rest of the site uses to mark a turn. */
+	.direct .strings {
+		margin-bottom: 1.75rem;
 	}
 
 	.direct h2 {

@@ -12,7 +12,7 @@
 	<div class="content">
 		<p class="status">{page.status}</p>
 		<h1>{notFound ? $t.notFoundTitle : $t.errorTitle}</h1>
-		<div class="divider"></div>
+		<span class="strings" aria-hidden="true"></span>
 		<p class="body">{notFound ? $t.notFoundBody : $t.errorBody}</p>
 		<a href="/" class="btn">{$t.backHome}</a>
 	</div>
@@ -36,8 +36,12 @@
 		width: 100%;
 	}
 
+	/* The status code is a quiet display numeral, lighter than the heading it sits over. */
 	.status {
-		font-size: 4.5rem;
+		font-family: var(--font-display);
+		font-style: italic;
+		font-weight: 500;
+		font-size: 3.5rem;
 		line-height: 1;
 		color: var(--accent-soft);
 		font-variant-numeric: lining-nums;
@@ -46,12 +50,6 @@
 	h1 {
 		font-size: 2.4rem;
 		color: var(--accent);
-	}
-
-	.divider {
-		width: 3rem;
-		height: 1.5px;
-		background: var(--color-3);
 	}
 
 	.body {
