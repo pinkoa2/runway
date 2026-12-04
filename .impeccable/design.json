@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T04:38:16+00:00",
+  "title": "Design System: Ting-Chen Chen · Cellist",
+  "extensions": {
+    "colorMeta": {
+      "air-force-blue": {
+        "role": "neutral",
+        "displayName": "Air Force Blue",
+        "canonical": "#5d8aa8",
+        "tonalRamp": [
+          "oklch(15% 0.067 239)",
+          "oklch(26% 0.067 239)",
+          "oklch(38% 0.067 239)",
+          "oklch(49% 0.067 239)",
+          "oklch(61% 0.067 239)",
+          "oklch(72% 0.067 239)",
+          "oklch(84% 0.067 239)",
+          "oklch(95% 0.067 239)"
+        ]
+      },
+      "misted-blue": {
+        "role": "neutral",
+        "displayName": "Misted Blue",
+        "canonical": "#7da1b9",
+        "tonalRamp": [
+          "oklch(15% 0.053 238)",
+          "oklch(26% 0.053 238)",
+          "oklch(38% 0.053 238)",
+          "oklch(49% 0.053 238)",
+          "oklch(61% 0.053 238)",
+          "oklch(72% 0.053 238)",
+          "oklch(84% 0.053 238)",
+          "oklch(95% 0.053 238)"
+        ]
+      },
+      "harbor-haze": {
+        "role": "neutral",
+        "displayName": "Harbor Haze",
+        "canonical": "#9eb9cb",
+        "tonalRamp": [
+          "oklch(15% 0.039 237)",
+          "oklch(26% 0.039 237)",
+          "oklch(38% 0.039 237)",
+          "oklch(49% 0.039 237)",
+          "oklch(61% 0.039 237)",
+          "oklch(72% 0.039 237)",
+          "oklch(84% 0.039 237)",
+          "oklch(95% 0.039 237)"
+        ]
+      },
+      "pale-steel": {
+        "role": "neutral",
+        "displayName": "Pale Steel",
+        "canonical": "#bed0dc",
+        "tonalRamp": [
+          "oklch(15% 0.026 237)",
+          "oklch(26% 0.026 237)",
+          "oklch(38% 0.026 237)",
+          "oklch(49% 0.026 237)",
+          "oklch(61% 0.026 237)",
+          "oklch(72% 0.026 237)",
+          "oklch(84% 0.026 237)",
+          "oklch(95% 0.026 237)"
+        ]
+      },
+      "morning-mist": {
+        "role": "neutral",
+        "displayName": "Morning Mist",
+        "canonical": "#dfe8ee",
+        "tonalRamp": [
+          "oklch(15% 0.013 237)",
+          "oklch(26% 0.013 237)",
+          "oklch(38% 0.013 237)",
+          "oklch(49% 0.013 237)",
+          "oklch(61% 0.013 237)",
+          "oklch(72% 0.013 237)",
+          "oklch(84% 0.013 237)",
+          "oklch(95% 0.013 237)"
+        ]
+      },
+      "deep-harbor": {
+        "role": "primary",
+        "displayName": "Deep Harbor",
+        "canonical": "#2f5a78",
+        "tonalRamp": [
+          "oklch(15% 0.069 241)",
+          "oklch(26% 0.069 241)",
+          "oklch(38% 0.069 241)",
+          "oklch(49% 0.069 241)",
+          "oklch(61% 0.069 241)",
+          "oklch(72% 0.069 241)",
+          "oklch(84% 0.069 241)",
+          "oklch(95% 0.069 241)"
+        ]
+      },
+      "soft-harbor": {
+        "role": "primary",
+        "displayName": "Soft Harbor",
+        "canonical": "#3d6a88",
+        "tonalRamp": [
+          "oklch(15% 0.069 239)",
+          "oklch(26% 0.069 239)",
+          "oklch(38% 0.069 239)",
+          "oklch(49% 0.069 239)",
+          "oklch(61% 0.069 239)",
+          "oklch(72% 0.069 239)",
+          "oklch(84% 0.069 239)",
+          "oklch(95% 0.069 239)"
+        ]
+      },
+      "deepest-harbor": {
+        "role": "primary",
+        "displayName": "Deepest Harbor",
+        "canonical": "#264c66",
+        "tonalRamp": [
+          "oklch(15% 0.062 241)",
+          "oklch(26% 0.062 241)",
+          "oklch(38% 0.062 241)",
+          "oklch(49% 0.062 241)",
+          "oklch(61% 0.062 241)",
+          "oklch(72% 0.062 241)",
+          "oklch(84% 0.062 241)",
+          "oklch(95% 0.062 241)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1a2a35",
+        "tonalRamp": [
+          "oklch(15% 0.030 239)",
+          "oklch(26% 0.030 239)",
+          "oklch(38% 0.030 239)",
+          "oklch(49% 0.030 239)",
+          "oklch(61% 0.030 239)",
+          "oklch(72% 0.030 239)",
+          "oklch(84% 0.030 239)",
+          "oklch(95% 0.030 239)"
+        ]
+      },
+      "soft-ink": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#2a3e4c",
+        "tonalRamp": [
+          "oklch(15% 0.035 240)",
+          "oklch(26% 0.035 240)",
+          "oklch(38% 0.035 240)",
+          "oklch(49% 0.035 240)",
+          "oklch(61% 0.035 240)",
+          "oklch(72% 0.035 240)",
+          "oklch(84% 0.035 240)",
+          "oklch(95% 0.035 240)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "placeholder-slate": {
+        "role": "neutral",
+        "displayName": "Placeholder Slate",
+        "canonical": "#5f7584",
+        "tonalRamp": [
+          "oklch(15% 0.035 238)",
+          "oklch(26% 0.035 238)",
+          "oklch(38% 0.035 238)",
+          "oklch(49% 0.035 238)",
+          "oklch(61% 0.035 238)",
+          "oklch(72% 0.035 238)",
+          "oklch(84% 0.035 238)",
+          "oklch(95% 0.035 238)"
+        ]
+      },
+      "rosewood-error": {
+        "role": "error",
+        "displayName": "Rosewood Error",
+        "canonical": "#a33a37",
+        "tonalRamp": [
+          "oklch(15% 0.140 25)",
+          "oklch(26% 0.140 25)",
+          "oklch(38% 0.140 25)",
+          "oklch(49% 0.140 25)",
+          "oklch(61% 0.140 25)",
+          "oklch(72% 0.140 25)",
+          "oklch(84% 0.140 25)",
+          "oklch(95% 0.140 25)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Her name on Home."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Every h1."
+      },
+      "headline-italic": {
+        "displayName": "Headline Italic",
+        "purpose": "Section headings, footer sign-off, thank-you."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and lesson titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs and lists."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels, footer links."
+      },
+      "role-caps": {
+        "displayName": "Role Caps",
+        "purpose": "The single 'Cellist' line."
+      },
+      "hand": {
+        "displayName": "Hand",
+        "purpose": "The 'click me' doodle only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "response-glow",
+        "value": "0 4px 24px rgba(93, 138, 168, 0.12)",
+        "purpose": "Hovered or open value cards only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Movement: card expand, menu links, arrows, doodle entrance."
+      },
+      {
+        "name": "ease-in-out-draw",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "The thank-you flourish drawing in."
+      },
+      {
+        "name": "color-change",
+        "value": "0.2s",
+        "purpose": "Hover colour, border and underline changes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "desktop",
+        "value": "768px"
+      },
+      {
+        "name": "contact-columns",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled main action per screen.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Cello lessons</a>",
+      "css": ".ds-btn-primary{display:inline-block;padding:0.9rem 2rem;border:1.5px solid var(--accent,#2f5a78);border-radius:999px;background:var(--accent,#2f5a78);color:#fff;font-family:Georgia,serif;font-size:1.05rem;letter-spacing:0.05em;text-decoration:none;transition:background 0.2s,border-color 0.2s}.ds-btn-primary:hover{background:#264c66;border-color:#264c66}.ds-btn-primary:focus-visible{outline:2px solid #2f5a78;outline-offset:3px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions beside the primary.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Contact Me</a>",
+      "css": ".ds-btn-outline{display:inline-block;padding:0.9rem 2rem;border:1.5px solid #7da1b9;border-radius:999px;color:#2f5a78;font-family:Georgia,serif;font-size:1.05rem;letter-spacing:0.05em;text-decoration:none;transition:background 0.2s,border-color 0.2s}.ds-btn-outline:hover{background:#bed0dc;border-color:#5d8aa8}.ds-btn-outline:focus-visible{outline:2px solid #2f5a78;outline-offset:3px}"
+    },
+    {
+      "name": "Header Pill",
+      "kind": "nav",
+      "refersTo": "header-pill",
+      "description": "Floating glass buttons for language and menu.",
+      "html": "<button class=\"ds-pill\" lang=\"zh-Hant\">中文</button>",
+      "css": ".ds-pill{min-height:44px;min-width:44px;padding:0 1.2rem;border:1.5px solid #9eb9cb;border-radius:999px;background:rgba(223,232,238,0.85);backdrop-filter:blur(6px);color:#2f5a78;font-family:Georgia,serif;font-size:1rem;letter-spacing:0.05em;cursor:pointer;transition:background 0.2s,border-color 0.2s}.ds-pill:hover{background:#bed0dc;border-color:#7da1b9}.ds-pill:focus-visible{outline:2px solid #2f5a78;outline-offset:3px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Contact form fields.",
+      "html": "<label class=\"ds-field\"><span>Email</span><input type=\"email\" placeholder=\"your@email.com\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:0.5rem;font-family:Georgia,serif}.ds-field span{font-size:0.95rem;letter-spacing:0.02em;color:#2f5a78}.ds-field input{font:inherit;font-size:1.05rem;padding:0.75rem 0.9rem;border:1px solid #5d8aa8;border-radius:10px;background:#fff;color:#1a2a35;transition:border-color 0.2s}.ds-field input::placeholder{color:#5f7584}.ds-field input:hover{border-color:#3d6a88}.ds-field input:focus-visible{outline:2px solid #2f5a78;outline-offset:1px;border-color:#2f5a78}"
+    },
+    {
+      "name": "Choice Segments",
+      "kind": "chip",
+      "refersTo": "choice-segment-selected",
+      "description": "Three optional answers as an even row.",
+      "html": "<div class=\"ds-seg\"><label><input type=\"radio\" name=\"l\" checked><span>New to cello</span></label><label><input type=\"radio\" name=\"l\"><span>Some experience</span></label><label><input type=\"radio\" name=\"l\"><span>Advanced</span></label></div>",
+      "css": ".ds-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;font-family:Georgia,serif}.ds-seg label{position:relative}.ds-seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.ds-seg span{display:flex;align-items:center;justify-content:center;height:100%;min-height:48px;padding:0.4rem 0.6rem;border:1px solid #5d8aa8;border-radius:12px;background:#fff;color:#2a3e4c;font-size:0.95rem;line-height:1.25;text-align:center;transition:background 0.2s,color 0.2s}.ds-seg input:checked+span{background:#2f5a78;border-color:#2f5a78;color:#fff}.ds-seg input:focus-visible+span{outline:2px solid #2f5a78;outline-offset:2px}"
+    },
+    {
+      "name": "Value Card",
+      "kind": "card",
+      "refersTo": "value-card",
+      "description": "Expandable core-value card on Educator.",
+      "html": "<article class=\"ds-card\"><h3>A Strong Foundation</h3><p>Rooted in thoughtful technique, clear understanding, and a listening ear.</p></article>",
+      "css": ".ds-card{padding:1.5rem;background:#fff;border:1px solid #9eb9cb;border-radius:16px;transition:border-color 0.2s,box-shadow 0.2s;cursor:pointer}.ds-card:hover{border-color:#5d8aa8;box-shadow:0 4px 24px rgba(93,138,168,0.12)}.ds-card h3{margin:0 0 0.5rem;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.5rem;color:#2f5a78}.ds-card p{margin:0;font-family:Georgia,serif;line-height:1.6;color:#2a3e4c}"
+    },
+    {
+      "name": "Strings Divider",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "The signature four-string divider, C to A.",
+      "html": "<span class=\"ds-strings\" aria-hidden=\"true\"></span>",
+      "css": ".ds-strings{display:block;width:3.5rem;height:10px;background:linear-gradient(#7da1b9 0 0) 0 0/100% 1.75px,linear-gradient(#7da1b9 0 0) 0 3px/100% 1.4px,linear-gradient(#9eb9cb 0 0) 0 6px/100% 1.2px,linear-gradient(#9eb9cb 0 0) 0 9px/100% 1px;background-repeat:no-repeat}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Practice Room",
+    "overview": "The site should feel like walking into her lesson room on a calm morning: cool, clear light; a few things chosen with care; and Ting-Chen herself, with her cello, at the centre. Nothing competes for attention. Warmth comes from her portrait (the rosewood of the cello against the cool blue), her first-person voice, and a handful of small, hand-made touches. It never comes from colour, ornament, or motion added for its own sake.\n\nDensity is low and the pace is unhurried. Pages are a single calm column on phones. On desktop they either keep that column at a generous measure or, on Home, pair it with a pinned portrait. Type does the structural work: a refined display serif for names and headings, a bookish text serif for reading. The palette is one family of misty blues on which deep harbour blue carries every word and action.\n\nThe personality lives in a few signatures that a generic site wouldn't have: the four-string divider, the little musical-note bullets, the hand-drawn \"click me\" doodle, and the drawn flourish on the thank-you panel. Use them sparingly; each is worth more for being rare.",
+    "keyCharacteristics": [
+      "Calm, warm, personal; never flashy or salesy.",
+      "One blue family; deep harbour blue for all text and actions, pale blues only for fills and lines.",
+      "Display serif (Cormorant Garamond) over a text serif (Georgia), with Noto Serif TC so Mandarin matches.",
+      "Flat surfaces; thin lines and white paper instead of shadows.",
+      "Mobile-first single column; the portrait is the hero.",
+      "Bilingual by construction: everything must read naturally in English and Traditional Chinese."
+    ],
+    "rules": [
+      {
+        "name": "The Deep Voice Rule",
+        "body": "Text is only ever Deep Harbor, Soft Harbor, Ink or Soft Ink. The palette blues (Air Force Blue through Morning Mist) are too light for text, Air Force Blue included (2.99:1 on the background); they are for lines and fills.",
+        "section": "colors"
+      },
+      {
+        "name": "The Portrait Warmth Rule",
+        "body": "No warm accent colour is added to the UI. Warmth on screen belongs to photography (the cello's wood, skin, light). Keep the interface cool so the photo glows.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Eyebrow Rule",
+        "body": "No small tracked label above a heading, and no decorative 01 / 02 numbering. A heading carries itself. Uppercase tracking is reserved for the one role line under her name.",
+        "section": "typography"
+      },
+      {
+        "name": "The Latin-Only Tracking Rule",
+        "body": "Wide letter-spacing is for Latin capitals. Any tracked text gets a `:lang(zh-Hant)` override at a fraction of the spacing (0.06–0.08em).",
+        "section": "typography"
+      },
+      {
+        "name": "The Display-Headings Rule",
+        "body": "Every heading is Cormorant. Never bold Georgia for a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-At-Rest Rule",
+        "body": "Nothing carries a shadow at rest. If a surface needs separation, use Paper on Mist and a border line.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No Header Bar Rule",
+        "body": "The header has no background strip. Only the two glass pill buttons float over the page; a full-width bar was tried and rejected because it took too much of a phone screen.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use the four-string divider for every section turn and short rule.",
+      "Do keep one filled Deep Harbor button per screen; everything else is outlined or a text link.",
+      "Do set every heading in Cormorant: italic 500 for section headings, 600 for titles and `h1`s.",
+      "Do give every touch target at least 44px and every form edge at least 3:1 contrast against its surface.",
+      "Do use exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`) for movement and 0.2s for colour changes, with a `prefers-reduced-motion` alternative.",
+      "Do check every new element in Traditional Chinese as well as English."
+    ],
+    "donts": [
+      "Don't put eyebrows or decorative section numbers above headings.",
+      "Don't use palette blues (Air Force Blue and lighter) for text.",
+      "Don't add warm accent colours, gradients, or gradient text; warmth comes from photography.",
+      "Don't give surfaces resting shadows or put a background bar behind the header.",
+      "Don't span the footer across the full page width or across the Home portrait.",
+      "Don't use bold Georgia for headings, or Latin-style wide tracking on Chinese text.",
+      "Don't swap the musical-note bullets for generic dots or icons."
+    ]
+  }
+}

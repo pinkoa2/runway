@@ -24,3 +24,8 @@ vite.config.ts.timestamp-*
 
 # Local only
 HANDOFF.md
+
+# Impeccable: keep critique history and design.json, not caches or live-mode state
+.impeccable/hook.cache.json
+.impeccable/live/
+.impeccable/config.local.json
