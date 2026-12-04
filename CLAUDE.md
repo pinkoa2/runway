@@ -74,11 +74,15 @@ A digital business card for in-person use: Ting-Chen opens `/qr` on her phone (o
 
 ### Contact Me (`/contact`)
 
-- Displays social links:
+- **Layout (mobile)**: heading, a short personal intro + "I'll write back by email" line, the form, then "Or write to me directly" (email, Instagram) as a quiet alternative below a short rule.
+- **Layout (desktop, ≥960px)**: two columns, no card. Left holds the intro and the direct channels; the form fills the right.
+- Direct channels:
   - Instagram: [@tingzhen0518](https://instagram.com/tingzhen0518)
   - Email: tingcellostudio@gmail.com
-- Formspree form (`mdarjleg`): name, email, a required **topic** (Cello lessons / Performance or collaboration / Something else) as pill radio buttons, and message. Choosing **lessons** reveals optional student (child/teen/adult), level, and format (in person/remote) groups. Submitted values are English regardless of UI language; `_subject` is set to `Website inquiry: <topic>`.
+- Formspree form (`mdarjleg`): name (marked optional), email, a required **topic** (Cello lessons / Performance or collaboration / Something else) as full-width radio rows, and message. Choosing **lessons** reveals optional student (child/teen/adult), level, and format (in person/remote) pill groups. Submitted values are English regardless of UI language; `_subject` is set to `Website inquiry: <topic>`.
+- Send is the filled `.btn-primary` (full-width on phones). Svelte owns the button's label/disabled state (the Formspree `enable`/`disable` hooks are no-ops). On success the form resets and is replaced by a "Thank you" panel (drawn flourish, focus moves to it) with a "Send another message" link back.
 - `/contact?topic=lessons` preselects lessons (the Educator CTA links there).
+- No promised reply time in the copy. Calendar booking was considered and deferred: email first until trial-lesson slots, pricing, and location are settled.
 
 ## Tech Stack
 
@@ -88,7 +92,7 @@ A digital business card for in-person use: Ting-Chen opens `/qr` on her phone (o
 - **Package manager**: Yarn
 - **Styling**: Plain CSS with CSS custom properties
 - **Fonts**: `--font-body` is Georgia; `--font-display` is Cormorant Garamond (Google Fonts, 500/600 + 500 italic) for names, all `h1`s (global rule in `app.css`), and display headings. Noto Serif TC is the CJK fallback in both stacks, so Mandarin renders in a matching serif. Caveat is for the doodle text.
-- **Footer**: `src/lib/Footer.svelte`, rendered on every page from `+layout.svelte`: Instagram and email only (no name, no copyright line). Hidden in print.
+- **Footer**: `src/lib/Footer.svelte`, rendered from `+layout.svelte` on every page except `/contact` (which shows the same channels itself): Instagram and email only (no name, no copyright line). Hidden in print.
 - **Shared styles**: `.btn` pill button (`.btn-primary` for the filled main action) and `--text` / `--text-soft` colors live in `src/app.css`
 - **SEO**: every page renders `<Seo title description />` (`src/lib/Seo.svelte`) for `<title>`, description, canonical, and Open Graph / Twitter tags. The share image is `static/og-image.jpg` (1200×630, cropped from the portrait).
 - **Sitemap & structured data**: `src/routes/sitemap.xml/+server.ts` prerenders `/sitemap.xml` (listed in `static/robots.txt`). `src/lib/schema.ts` holds schema.org JSON-LD (a `Person` for Ting-Chen, a `Service` for lessons), rendered in `<svelte:head>` on the home and Educator pages. Only add facts the site already states.

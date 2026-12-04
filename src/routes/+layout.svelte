@@ -202,7 +202,10 @@
 <!-- Page content is inert while the menu is open, which also keeps Tab inside header + menu. -->
 <div class="page" inert={menuOpen}>
 	{@render children()}
-	<Footer />
+	<!-- Contact shows its own direct channels; the footer would repeat them. -->
+	{#if !page.url.pathname.startsWith('/contact')}
+		<Footer />
+	{/if}
 </div>
 
 <style>
