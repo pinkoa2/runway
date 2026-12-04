@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { t } from '$lib/i18n';
+	import Seo from '$lib/Seo.svelte';
+	import { jsonLd, person, lessons } from '$lib/schema';
 
 	// Index of the open core-value card; only one open at a time.
 	let open = $state<number | null>(null);
@@ -9,10 +11,11 @@
 	}
 </script>
 
-<!-- Banner: one teaching photo, full width, above the content column -->
-<figure class="banner">
-	<img src="/teaching.jpg" alt={$t.edu.photoAlt} />
-</figure>
+<Seo title={$t.meta.educator} description={$t.meta.educatorDescription} />
+
+<svelte:head>
+	{@html jsonLd(person, lessons)}
+</svelte:head>
 
 <main>
 	<!-- Philosophy -->
@@ -73,30 +76,15 @@
 	<section class="cta">
 		<h2>{$t.edu.ctaHeading}</h2>
 		<p>{$t.edu.ctaBody}</p>
-		<a href="/contact" class="btn">{$t.edu.ctaButton}</a>
+		<a href="/contact?topic=lessons" class="btn">{$t.edu.ctaButton}</a>
 	</section>
 </main>
 
 <style>
-	/* --- Banner --- */
-	.banner {
-		width: 100%;
-		aspect-ratio: 2 / 1;
-		overflow: hidden;
-	}
-
-	.banner img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: center;
-		display: block;
-	}
-
 	main {
 		max-width: 640px;
 		margin: 0 auto;
-		padding: 3rem 1.5rem 4rem;
+		padding: 7rem 1.5rem 4rem;
 		display: flex;
 		flex-direction: column;
 		gap: 4rem;
@@ -113,7 +101,7 @@
 		font-weight: 400;
 		letter-spacing: 0.15em;
 		text-transform: uppercase;
-		color: var(--color-2);
+		color: var(--accent-soft);
 	}
 
 	.divider {
@@ -131,15 +119,12 @@
 		font-size: 0.85rem;
 		letter-spacing: 0.15em;
 		text-transform: uppercase;
-		color: var(--color-2);
+		color: var(--accent-soft);
 	}
 
 	h1 {
-		font-size: 2rem;
-		font-weight: 700;
-		line-height: 1.2;
-		letter-spacing: -0.02em;
-		color: var(--color-1);
+		font-size: 2.4rem;
+		color: var(--accent);
 	}
 
 	.tagline {
@@ -163,7 +148,7 @@
 		text-align: left;
 		font-family: inherit;
 		color: inherit;
-		background: #fff;
+		background: var(--surface);
 		border: 1px solid var(--color-3);
 		border-radius: 16px;
 		cursor: pointer;
@@ -173,12 +158,11 @@
 	.card:hover,
 	.card.open {
 		border-color: var(--color-1);
-		box-shadow: 0 4px 24px rgba(93, 138, 168, 0.12);
+		box-shadow: var(--shadow);
 	}
 
 	.card:focus-visible {
-		outline: 2px solid var(--color-1);
-		outline-offset: 2px;
+		border-radius: 16px;
 	}
 
 	.card-head {
@@ -190,7 +174,7 @@
 	.num {
 		font-size: 0.85rem;
 		letter-spacing: 0.15em;
-		color: var(--color-2);
+		color: var(--accent-soft);
 	}
 
 	.chevron {
@@ -210,7 +194,7 @@
 	.card-title {
 		font-size: 1.25rem;
 		font-weight: 700;
-		color: var(--color-1);
+		color: var(--accent);
 	}
 
 	.card-short {
@@ -223,7 +207,14 @@
 	.card-long {
 		display: grid;
 		grid-template-rows: 0fr;
-		transition: grid-template-rows 0.35s ease;
+		transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.card-long,
+		.chevron {
+			transition: none;
+		}
 	}
 
 	.open .card-long {
@@ -265,13 +256,13 @@
 	h3 {
 		font-size: 1.35rem;
 		font-weight: 700;
-		color: var(--color-1);
+		color: var(--accent);
 	}
 
 	.level {
 		font-size: 0.9rem;
 		letter-spacing: 0.05em;
-		color: var(--color-2);
+		color: var(--accent-soft);
 	}
 
 	.lead {
@@ -304,7 +295,7 @@
 		left: 0;
 		top: 0;
 		font-size: 0.9em;
-		color: var(--color-2);
+		color: var(--accent-soft);
 	}
 
 	.lesson li:nth-child(4n + 2)::before {
@@ -332,7 +323,7 @@
 		font-weight: 700;
 		letter-spacing: -0.02em;
 		text-transform: none;
-		color: var(--color-1);
+		color: var(--accent);
 	}
 
 	.cta p {
@@ -347,25 +338,14 @@
 
 	/* --- Desktop --- */
 	@media (min-width: 768px) {
-		/* Inset with rounded corners, like the home page photo. */
-		/* Same width as the content column so it reads as part of the page. */
-		.banner {
-			width: calc(100% - 6rem);
-			max-width: 764px;
-			margin: 6rem auto 0;
-			aspect-ratio: 5 / 2;
-			border-radius: 12px;
-			box-shadow: 0 4px 24px rgba(93, 138, 168, 0.12);
-		}
-
 		main {
 			max-width: 860px;
-			padding: 3.5rem 3rem 6rem;
+			padding: 9rem 3rem 6rem;
 			gap: 5rem;
 		}
 
 		h1 {
-			font-size: 3rem;
+			font-size: 3.6rem;
 		}
 
 		.tagline {

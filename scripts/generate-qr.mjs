@@ -5,7 +5,7 @@ const svg = await QRCode.toString('https://tingcellostudio.org', {
 	type: 'svg',
 	margin: 1,
 	color: {
-		dark: '#5d8aa8',
+		dark: '#2f5a78',
 		light: '#0000',
 	},
 });

@@ -5,22 +5,66 @@
 }
 
 :root {
+	/* Air Force Blue palette — fills, borders, decoration. */
 	--color-1: #5d8aa8;
 	--color-2: #7da1b9;
 	--color-3: #9eb9cb;
 	--color-4: #bed0dc;
 	--color-5: #dfe8ee;
 
+	/* Text-safe blues (palette hues deepened to pass WCAG AA on --color-5 and white).
+	   --accent: headings, links, buttons. --accent-soft: subtitles, labels, meta. */
+	--accent: #2f5a78;
+	--accent-soft: #3d6a88;
+	--accent-strong: #264c66;
+
 	--text: #1a2a35;
 	--text-soft: #2a3e4c;
 
+	--surface: #fff;
+	--placeholder: #5f7584;
+	--glass: rgba(223, 232, 238, 0.85);
+	--error: #a33a37;
+	--shadow: 0 4px 24px rgba(93, 138, 168, 0.12);
+
 	background-color: var(--color-5);
 	color: var(--text);
+	caret-color: var(--accent);
 	/* Latin glyphs come from Georgia; CJK glyphs fall through to a serif TC face. */
-	font-family: Georgia, 'Times New Roman', 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+	--font-body: Georgia, 'Times New Roman', 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+	/* Display: names and page titles. Cormorant has no CJK, so Mandarin falls through to Noto Serif TC. */
+	--font-display: 'Cormorant Garamond', 'Noto Serif TC', Georgia, 'Songti TC', serif;
+
+	font-family: var(--font-body);
+	-webkit-tap-highlight-color: transparent;
 }
 
-/* Shared pill button (home, educator CTA). */
+h1 {
+	font-family: var(--font-display);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.1;
+	text-wrap: balance;
+}
+
+::selection {
+	background: var(--color-4);
+	color: var(--text);
+}
+
+/* One focus ring for every interactive element; keyboard only. */
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+a {
+	text-underline-offset: 0.2em;
+	text-decoration-thickness: 1px;
+}
+
+/* Shared pill button (home, educator CTA, error page). */
 .btn {
 	display: block;
 	padding: 0.9rem 2rem;
@@ -30,11 +74,27 @@
 	font-size: 1.05rem;
 	letter-spacing: 0.05em;
 	text-align: center;
-	color: var(--color-1);
+	color: var(--accent);
 	transition: background 0.2s, border-color 0.2s;
 }
 
 .btn:hover {
 	background: var(--color-4);
 	border-color: var(--color-1);
+}
+
+/* Primary action: filled. */
+.btn-primary {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--surface);
+}
+
+.btn-primary:hover {
+	background: var(--accent-strong);
+	border-color: var(--accent-strong);
+}
+
+.btn:focus-visible {
+	border-radius: 999px;
 }

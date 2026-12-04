@@ -26,26 +26,25 @@ A polished, professional web presence for Ting-Chen Chen — a cellist and inter
 ## Internationalization
 
 - A toggle in the top-left switches the entire site between **English** and **Mandarin**.
-- All user-facing text lives in `src/lib/i18n.ts` as a derived Svelte store.
+- All user-facing text lives in `src/lib/i18n.ts` as a derived Svelte store — including alt text, ARIA labels, page titles/descriptions (`t.meta`), and error-page copy.
+- The language is restored client-side by `initLang()` (called from `+layout.svelte` on mount): a saved choice in `localStorage` wins, otherwise any `zh-*` browser locale selects Mandarin. Only explicit toggles are saved. Prerendered HTML is English.
 - Mandarin name: 陳婷辰
 
 ## Layout & Navigation
 
-- Fixed header with **language toggle on the left** and **hamburger menu (☰) on the right**. Buttons have a translucent `--color-5` fill with backdrop blur so they stay readable over photos.
-- The hamburger opens a full-screen overlay with links to Home, About Me, Educator, Contact Me, and QR Code.
-- A fun hand-drawn "click me" doodle (Caveat font + SVG wobbly arrow) points at the menu button and disappears after first click.
+- Fixed header with **language toggle on the left** and **hamburger menu on the right** (drawn SVG that morphs into an X). Buttons are 44px tall with a translucent `--glass` fill and backdrop blur so they stay readable over photos.
+- The hamburger opens a full-screen overlay with links to Home, About Me, Educator, and Contact Me, plus a **Share** button (native share sheet; falls back to copying the link, with a "Link copied" confirmation). QR Code is intentionally *not* in the menu. The current page is underlined (`aria-current`). Opening moves focus to the first link, makes the page `inert`, and locks scroll; Escape, a backdrop click, or navigating closes it.
+- A fun hand-drawn "click me" / 「點我」 doodle (Caveat font + SVG wobbly arrow) points at the menu button. Dismissal is remembered in `localStorage`, and it only renders after mount so returning visitors never see it flash.
 
 ## Pages
 
 ### Main Page (`/`)
 
-- **Layout (mobile)**: photo stacked on top, bio content below.
-- **Layout (desktop)**: photo fills the left half (sticky, with margin/border-radius), bio on the right.
-- **Content**:
-  - Name: Ting-Chen Chen
-  - Title: Cellist
-  - Intro bio paragraph
-  - Three pill buttons: About Me, Educator, Contact Me
+- **Layout (mobile)**: photo on top (height capped so the name peeks above the fold), then the intro, then the teaching section.
+- **Layout (desktop)**: photo fills the left half (sticky, with margin/border-radius). The right column scrolls: the intro fills the first screen, centred against the photo, then the teaching section.
+- **Intro**: name (display face, large), "Cellist", bio paragraph, then actions: **Cello lessons** (`.btn-primary`, filled, links to `/educator`) as the main action, with About Me and Contact Me as outline `.btn`s.
+- **Teaching section** (text only until a real photo is chosen): the Educator headline in display italic, the tagline + lessons intro, and an "Explore lessons →" link. It reuses `t.edu` copy, so there's no separate home copy to keep in sync.
+- **Planned (needs content)**: a Listen section (a performance video/recording), upcoming performances, and a personal quote.
 
 ### About Me (`/about`)
 
@@ -55,7 +54,7 @@ Placeholder — content TBD.
 
 Teaching page. Single scrolling column (max 640px mobile / 860px desktop). Sections in order:
 
-1. **Banner** — one teaching photo (`static/teaching.jpg`, currently a stock placeholder — replace with a real one) across the top. Full-bleed 2:1 on mobile; on desktop it sits in the content column (764px wide) at 5:2 with rounded corners and the card shadow, below the fixed header, matching the home page photo treatment.
+1. **No banner image for now.** The page opens on the Teaching Philosophy headline. A stock photo (someone else) and a cello crop from the portrait were both tried and removed. The user is collecting real photos to choose from. Never use photos of students without their (or their parents') consent.
 2. **Teaching Philosophy** — eyebrow, headline ("Music, woven into the fabric of life."), tagline.
 3. **Core Values** — four cards (2×2 grid on desktop). Each card shows a number, title, and the *short* blurb; tapping expands it in place to reveal the *long* paragraph. One card open at a time. Cards are `<button>`s with `aria-expanded`.
 4. **Lessons** — intro line ("I teach beginners, advanced students, and adults." — the brief's "Who I Teach" list, folded into a sentence), then two columns on desktop: Private Cello Lessons (all levels) and Cello Ensembles, each with a bullet list.
@@ -65,36 +64,56 @@ Sections from the original brief with no copy yet are intentionally not rendered
 
 All copy lives under `t.edu` in `src/lib/i18n.ts`.
 
+### Error page (`+error.svelte`)
+
+Localized 404 / generic error with a link home. Served by GitHub Pages via the `404.html` fallback.
+
 ### QR Code (`/qr`)
 
-Displays a QR code linking to the site.
+A digital business card for in-person use: Ting-Chen opens `/qr` on her phone (or prints it) so people she meets can scan to the site. Not linked from the menu, `noindex`, and left out of the sitemap. Shows name, tagline, the QR code, and the URL, with a **Print** button; `@media print` prints just the card on white. Regenerate the code with `yarn generate:qr` (`scripts/generate-qr.mjs`, drawn in `--accent`).
 
 ### Contact Me (`/contact`)
 
 - Displays social links:
   - Instagram: [@tingzhen0518](https://instagram.com/tingzhen0518)
   - Email: tingcellostudio@gmail.com
+- Formspree form (`mdarjleg`): name, email, a required **topic** (Cello lessons / Performance or collaboration / Something else) as pill radio buttons, and message. Choosing **lessons** reveals optional student (child/teen/adult), level, and format (in person/remote) groups. Submitted values are English regardless of UI language; `_subject` is set to `Website inquiry: <topic>`.
+- `/contact?topic=lessons` preselects lessons (the Educator CTA links there).
 
 ## Tech Stack
 
 - **Framework**: SvelteKit
-- **Rendering**: Static site generation (SSG)
+- **Rendering**: Static site generation (SSG) — `export const prerender = true` in `src/routes/+layout.ts`; every route builds to its own HTML file
 - **Language**: TypeScript
 - **Package manager**: Yarn
 - **Styling**: Plain CSS with CSS custom properties
-- **Fonts**: Georgia for body; Noto Serif TC (Google Fonts) as the CJK fallback so Mandarin renders in a matching serif; Caveat (Google Fonts) for doodle text
-- **Shared styles**: `.btn` pill button and `--text` / `--text-soft` colors live in `src/app.css`
+- **Fonts**: `--font-body` is Georgia; `--font-display` is Cormorant Garamond (Google Fonts, 500/600 + 500 italic) for names, all `h1`s (global rule in `app.css`), and display headings. Noto Serif TC is the CJK fallback in both stacks, so Mandarin renders in a matching serif. Caveat is for the doodle text.
+- **Footer**: `src/lib/Footer.svelte`, rendered on every page from `+layout.svelte`: name, Instagram, email (no copyright line). Hidden in print.
+- **Shared styles**: `.btn` pill button (`.btn-primary` for the filled main action) and `--text` / `--text-soft` colors live in `src/app.css`
+- **SEO**: every page renders `<Seo title description />` (`src/lib/Seo.svelte`) for `<title>`, description, canonical, and Open Graph / Twitter tags. The share image is `static/og-image.jpg` (1200×630, cropped from the portrait).
+- **Sitemap & structured data**: `src/routes/sitemap.xml/+server.ts` prerenders `/sitemap.xml` (listed in `static/robots.txt`). `src/lib/schema.ts` holds schema.org JSON-LD (a `Person` for Ting-Chen, a `Service` for lessons), rendered in `<svelte:head>` on the home and Educator pages. Only add facts the site already states.
+- **Images**: the home portrait is served as WebP (`portrait-800.webp`, `portrait-1600.webp`) via `<picture>` with a 1600px `portrait.jpg` fallback. Always give images `width`/`height`. Don't commit multi-MB originals to `static/`.
+- **Favicon**: hand-drawn cello SVG at `src/lib/assets/favicon.svg`; `static/apple-touch-icon.png` is rendered from it.
 - **`<html lang>`** is synced to the language toggle (`en` / `zh-Hant`) from `+layout.svelte`
 
 ## Color Palette — Air Force Blue
 
 | Variable    | Hex       | Usage                        |
 |-------------|-----------|------------------------------|
-| `--color-1` | `#5d8aa8` | Darkest — text, accents      |
-| `--color-2` | `#7da1b9` | Subtitle, borders, socials   |
+| `--color-1` | `#5d8aa8` | Darkest — accents, borders   |
+| `--color-2` | `#7da1b9` | Borders, bullets, chevrons   |
 | `--color-3` | `#9eb9cb` | Button borders, header btns  |
 | `--color-4` | `#bed0dc` | Hover fills, dividers        |
 | `--color-5` | `#dfe8ee` | Background                   |
+
+The palette blues are too light for text (`--color-1` is 2.99:1 on the background). **Use these for text instead** (both pass WCAG AA on `--color-5` and white):
+
+| Variable        | Hex       | Usage                                   |
+|-----------------|-----------|-----------------------------------------|
+| `--accent`      | `#2f5a78` | Headings, links, buttons                |
+| `--accent-soft` | `#3d6a88` | Subtitles, labels, eyebrows, meta text  |
+
+Other tokens in `src/app.css`: `--text`, `--text-soft`, `--surface`, `--placeholder`, `--glass`, `--error`, `--shadow`. A global `:focus-visible` ring and themed `::selection` live there too.
 
 ## Hosting
 

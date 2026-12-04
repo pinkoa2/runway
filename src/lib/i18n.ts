@@ -4,12 +4,47 @@ export type Lang = 'en' | 'zh';
 
 export const lang = writable<Lang>('en');
 
+const STORAGE_KEY = 'lang';
+
+/**
+ * Restore the visitor's language after hydration: a saved choice wins,
+ * otherwise follow the browser (any zh-* locale → Mandarin). Then persist
+ * every change. Pages are prerendered in English, so this must run client-side.
+ */
+export function initLang() {
+	let initial: Lang | null = null;
+	try {
+		const saved = localStorage.getItem(STORAGE_KEY);
+		if (saved === 'en' || saved === 'zh') initial = saved;
+	} catch {
+		/* storage blocked (private mode) — fall through to browser language */
+	}
+	if (!initial) {
+		initial = navigator.languages?.some((l) => l.toLowerCase().startsWith('zh')) ? 'zh' : 'en';
+	}
+	lang.set(initial);
+
+	// Only persist explicit changes (skip the immediate call for the initial value),
+	// so a browser-detected language keeps following the browser.
+	let first = true;
+	return lang.subscribe((l) => {
+		if (first) return void (first = false);
+		try {
+			localStorage.setItem(STORAGE_KEY, l);
+		} catch {
+			/* ignore */
+		}
+	});
+}
+
 const translations = {
 	en: {
 		name: 'Ting-Chen Chen',
 		title: 'Cellist',
 		intro: 'Ting-Chen Chen is a cellist and interdisciplinary artist whose work spans solo and chamber performance, studio recording, and cross-genre collaborations. Passionate about artistic innovation, she creates projects that connect music, culture, and storytelling while inspiring audiences through both performance and education.',
 		home: 'Home',
+		homeLessons: 'Cello lessons',
+		homeLessonsLink: 'Explore lessons',
 		aboutMe: 'About Me',
 		educator: 'Educator',
 		contactMe: 'Contact Me',
@@ -17,12 +52,65 @@ const translations = {
 		formEmailPlaceholder: 'your@email.com',
 		formMessage: 'Message',
 		formMessagePlaceholder: 'Say hello...',
+		formName: 'Name',
+		formNamePlaceholder: 'Your name',
+		formTopic: 'What is this about?',
+		formTopics: [
+			{ value: 'Lessons', label: 'Cello lessons' },
+			{ value: 'Performance', label: 'Performance or collaboration' },
+			{ value: 'Other', label: 'Something else' },
+		],
+		formStudent: 'Who are the lessons for?',
+		formStudents: [
+			{ value: 'Child', label: 'A child' },
+			{ value: 'Teen', label: 'A teenager' },
+			{ value: 'Adult', label: 'An adult' },
+		],
+		formLevel: 'Current level',
+		formLevels: [
+			{ value: 'Beginner', label: 'New to cello' },
+			{ value: 'Intermediate', label: 'Some experience' },
+			{ value: 'Advanced', label: 'Advanced' },
+		],
+		formFormat: 'Lesson format',
+		formFormats: [
+			{ value: 'In person', label: 'In person' },
+			{ value: 'Remote', label: 'Remote' },
+			{ value: 'Either', label: 'Either is fine' },
+		],
+		formChoose: 'Choose one',
 		formSend: 'Send',
 		formSending: 'Sending...',
 		formSuccess: "Thanks! Your message has been sent.",
 		formError: 'Something went wrong. Please try again or email me directly.',
 		scanToVisit: 'Scan to visit',
+		qrPrint: 'Print',
+		qrTagline: 'Cellist · Cello lessons',
+		share: 'Share this site',
+		linkCopied: 'Link copied',
 		qrCode: 'QR Code',
+		qrAlt: 'QR code linking to tingcellostudio.org',
+		portraitAlt: 'Ting-Chen Chen seated with her cello, bow in hand',
+		aboutPlaceholder: 'More coming soon.',
+		menuOpen: 'Open menu',
+		menuClose: 'Close menu',
+		switchLang: 'Switch to Mandarin',
+		doodle: 'click me',
+		notFoundTitle: 'Page not found',
+		notFoundBody: "This page doesn't exist — it may have moved.",
+		errorTitle: 'Something went wrong',
+		errorBody: 'Please try again in a moment.',
+		backHome: 'Back to home',
+
+		meta: {
+			site: 'Ting-Chen Chen · Cellist',
+			description: 'Ting-Chen Chen is a cellist and interdisciplinary artist offering performances, recordings, and cello lessons for all levels.',
+			about: 'About Me',
+			educator: 'Cello Lessons',
+			educatorDescription: 'Private cello lessons and cello ensembles for beginners, advanced students, and adults — remote or in person.',
+			contact: 'Contact',
+			qr: 'QR Code',
+		},
 
 		edu: {
 			eyebrow: 'Teaching Philosophy',
@@ -52,8 +140,6 @@ const translations = {
 					long: 'There is something special about the moment we truly connect with the music we make. Whatever their goals, I hope students can find joy, connection, and a sense of fulfillment in playing the cello.',
 				},
 			],
-
-			photoAlt: 'Ting-Chen guiding a young student during a cello lesson',
 
 			lessonsHeading: 'Lessons',
 			lessonsIntro: 'I teach beginners, advanced students, and adults.',
@@ -98,6 +184,8 @@ const translations = {
 		title: '大提琴演奏家',
 		intro: '陳婷辰是一位大提琴家與跨領域藝術家，其創作涵蓋獨奏與室內樂演出、錄音室錄音及跨界合作。她熱衷於藝術創新，致力打造結合音樂、文化與故事的計畫，並透過演出與教育啟發聽眾。',
 		home: '主頁',
+		homeLessons: '大提琴課程',
+		homeLessonsLink: '了解課程',
 		aboutMe: '關於我',
 		educator: '教學',
 		contactMe: '聯繫我',
@@ -105,12 +193,65 @@ const translations = {
 		formEmailPlaceholder: 'you@email.com',
 		formMessage: '留言',
 		formMessagePlaceholder: '想說的話...',
+		formName: '姓名',
+		formNamePlaceholder: '您的名字',
+		formTopic: '想詢問的內容',
+		formTopics: [
+			{ value: 'Lessons', label: '大提琴課程' },
+			{ value: 'Performance', label: '演出或合作' },
+			{ value: 'Other', label: '其他' },
+		],
+		formStudent: '上課的學生是？',
+		formStudents: [
+			{ value: 'Child', label: '兒童' },
+			{ value: 'Teen', label: '青少年' },
+			{ value: 'Adult', label: '成人' },
+		],
+		formLevel: '目前程度',
+		formLevels: [
+			{ value: 'Beginner', label: '從未學過' },
+			{ value: 'Intermediate', label: '有一些基礎' },
+			{ value: 'Advanced', label: '進階' },
+		],
+		formFormat: '上課方式',
+		formFormats: [
+			{ value: 'In person', label: '實體' },
+			{ value: 'Remote', label: '線上' },
+			{ value: 'Either', label: '都可以' },
+		],
+		formChoose: '請選擇',
 		formSend: '送出',
 		formSending: '傳送中...',
 		formSuccess: '謝謝！您的訊息已送出。',
 		formError: '發生錯誤，請再試一次或直接寄信給我。',
 		scanToVisit: '掃描造訪網站',
+		qrPrint: '列印',
+		qrTagline: '大提琴演奏家 · 大提琴課程',
+		share: '分享網站',
+		linkCopied: '已複製連結',
 		qrCode: 'QR Code',
+		qrAlt: '連結至 tingcellostudio.org 的 QR Code',
+		portraitAlt: '陳婷辰手持琴弓，與大提琴合影',
+		aboutPlaceholder: '更多內容即將推出。',
+		menuOpen: '開啟選單',
+		menuClose: '關閉選單',
+		switchLang: 'Switch to English',
+		doodle: '點我',
+		notFoundTitle: '找不到頁面',
+		notFoundBody: '這個頁面不存在，可能已經移動。',
+		errorTitle: '發生錯誤',
+		errorBody: '請稍後再試一次。',
+		backHome: '回到主頁',
+
+		meta: {
+			site: '陳婷辰 · 大提琴演奏家',
+			description: '陳婷辰是一位大提琴家與跨領域藝術家，提供演出、錄音，以及各程度的大提琴課程。',
+			about: '關於我',
+			educator: '大提琴課程',
+			educatorDescription: '為初學者、進階學生與成人開設的私人大提琴課與大提琴合奏，可線上或實體授課。',
+			contact: '聯繫我',
+			qr: 'QR Code',
+		},
 
 		edu: {
 			eyebrow: '教學理念',
@@ -140,8 +281,6 @@ const translations = {
 					long: '當我們真正與自己創造的音樂產生連結，那一刻總有一種特別的喜悅。不論學習的目標是什麼，我希望學生都能在拉琴的過程裡找到快樂、共鳴與成就感。',
 				},
 			],
-
-			photoAlt: '婷辰在大提琴課中指導小學生',
 
 			lessonsHeading: '課程',
 			lessonsIntro: '教學對象包含初學者、進階學生與成人。',
