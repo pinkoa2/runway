@@ -33,7 +33,7 @@ A Berklee-trained cellist with years of hands-on teaching experience with young 
 - **Who she teaches:** anyone. Children (extensive experience), teens, and adults (less experience so far, but she is happy to teach them).
 - **Trial lessons:** she is open to offering one. Length, cost and format are **undecided**.
 - **Pricing:** **undecided**. Do not invent rates or phrases like "affordable".
-- **Bilingual:** every user-facing string exists in English and Traditional Chinese (`zh-Hant`). Both are first-class; the Mandarin side is especially important for families in Taiwan.
+- **Bilingual:** every user-facing string exists in English and Traditional Chinese (`zh-Hant`). Both are first-class; the Mandarin side is especially important for families in Taiwan, so Mandarin is the default language (prerendered pages and the fallback), while English-first browsers still get English.
 - Contact submissions are always sent in English regardless of the UI language.
 
 ## Brand Commitments

@@ -43,7 +43,8 @@ A polished, professional web presence for Ting-Chen Chen — a cellist and inter
 
 - A toggle in the top-left switches the entire site between **English** and **Mandarin**.
 - All user-facing text lives in `src/lib/i18n.ts` as a derived Svelte store — including alt text, ARIA labels, page titles/descriptions (`t.meta`), and error-page copy.
-- The language is restored client-side by `initLang()` (called from `+layout.svelte` on mount): a saved choice in `localStorage` wins, otherwise the browser's *first* `zh-*` or `en-*` preference decides (an English-first browser that also lists Mandarin stays English). Only explicit toggles are saved. Prerendered HTML is English.
+- The language is restored client-side by `initLang()` (called from `+layout.svelte` on mount): a saved choice in `localStorage` wins, otherwise the browser's *first* `zh-*` or `en-*` preference decides (an English-first browser that also lists Mandarin stays English); a browser that lists neither gets Mandarin. Only explicit toggles are saved.
+- **Mandarin is the default** (decided 2026-12-04, since Ting-Chen is in Taiwan and parents there are the main audience): the store starts as `zh`, `app.html` is `<html lang="zh-Hant">`, so prerendered HTML, search snippets, and link previews (LINE, Facebook) are Mandarin. `Seo.svelte` sets `og:locale` (`zh_TW` / `en_US`) to match. English-first visitors see a brief flash of Mandarin before hydration switches them. Separate `/zh/` + `/en/` URLs with `hreflang` are the upgrade path if bilingual search ever matters.
 - The toggle is named by its visible text in its own language (`中文` / `English`, with a matching `lang`), with no `aria-label`, so voice-control users can say what they see.
 - Mandarin name: 陳婷辰
 

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { t } from '$lib/i18n';
+	import { lang, t } from '$lib/i18n';
 
 	const ORIGIN = 'https://tingcellostudio.org';
 
@@ -26,6 +26,8 @@
 	<meta property="og:title" content={fullTitle} />
 	<meta property="og:description" content={desc} />
 	<meta property="og:url" content={url} />
+	<meta property="og:locale" content={$lang === 'zh' ? 'zh_TW' : 'en_US'} />
+	<meta property="og:locale:alternate" content={$lang === 'zh' ? 'en_US' : 'zh_TW'} />
 	<meta property="og:image" content="{ORIGIN}/og-image.jpg" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />

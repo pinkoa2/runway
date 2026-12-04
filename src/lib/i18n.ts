@@ -2,15 +2,17 @@ import { writable, derived } from 'svelte/store';
 
 export type Lang = 'en' | 'zh';
 
-export const lang = writable<Lang>('en');
+// Mandarin is the default: pages prerender in it (for search, link previews, and
+// families in Taiwan), and it's the fallback when the browser prefers neither language.
+export const lang = writable<Lang>('zh');
 
 const STORAGE_KEY = 'lang';
 
 /**
  * Restore the visitor's language after hydration: a saved choice wins,
  * otherwise follow the browser's first preference we support (zh-* → Mandarin,
- * en-* → English; anything else falls back to English). Then persist
- * every change. Pages are prerendered in English, so this must run client-side.
+ * en-* → English; anything else falls back to Mandarin). Then persist
+ * every change. Pages are prerendered in Mandarin, so this must run client-side.
  */
 export function initLang() {
 	let initial: Lang | null = null;
@@ -22,7 +24,7 @@ export function initLang() {
 	}
 	if (!initial) {
 		const preferred = (navigator.languages ?? [navigator.language]).find((l) => /^(zh|en)\b/i.test(l));
-		initial = preferred?.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+		initial = preferred?.toLowerCase().startsWith('en') ? 'en' : 'zh';
 	}
 	lang.set(initial);
 
