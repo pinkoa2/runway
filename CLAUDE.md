@@ -14,6 +14,10 @@ Runway is a landing page website for musicians, primarily built for a cellist.
 
 A polished, professional web presence for Ting-Chen Chen — a cellist and interdisciplinary artist. The site should feel elegant and personal, appropriate for a classical/contemporary musician.
 
+## Design Workflow
+
+- **Use the `impeccable` skill for any UI design work** — new pages, components, layout or styling changes, redesigns, polish, and design audits. Invoke it before writing or restyling UI code, and follow its guidance alongside the design philosophy below.
+
 ## Design Philosophy
 
 - **Mobile-first**: The primary render target is the phone. All layouts, typography, and interactions should look great on mobile before being adapted for larger screens.
