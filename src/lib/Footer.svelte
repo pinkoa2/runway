@@ -1,10 +1,5 @@
-<script lang="ts">
-	import { t } from '$lib/i18n';
-</script>
-
 <footer>
 	<div class="inner">
-		<p class="name">{$t.name}</p>
 		<ul class="links">
 			<li>
 				<a href="https://instagram.com/tingzhen0518" target="_blank" rel="noopener">
@@ -43,13 +38,6 @@
 		gap: 1rem;
 	}
 
-	.name {
-		font-family: var(--font-display);
-		font-size: 1.5rem;
-		font-weight: 600;
-		color: var(--accent);
-	}
-
 	.links {
 		list-style: none;
 		display: flex;
@@ -85,11 +73,6 @@
 	@media (min-width: 768px) {
 		footer {
 			padding: 2.5rem 3rem;
-		}
-
-		.inner {
-			grid-template-columns: 1fr auto;
-			align-items: center;
 		}
 
 		.links {

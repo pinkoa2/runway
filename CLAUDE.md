@@ -88,7 +88,7 @@ A digital business card for in-person use: Ting-Chen opens `/qr` on her phone (o
 - **Package manager**: Yarn
 - **Styling**: Plain CSS with CSS custom properties
 - **Fonts**: `--font-body` is Georgia; `--font-display` is Cormorant Garamond (Google Fonts, 500/600 + 500 italic) for names, all `h1`s (global rule in `app.css`), and display headings. Noto Serif TC is the CJK fallback in both stacks, so Mandarin renders in a matching serif. Caveat is for the doodle text.
-- **Footer**: `src/lib/Footer.svelte`, rendered on every page from `+layout.svelte`: name, Instagram, email (no copyright line). Hidden in print.
+- **Footer**: `src/lib/Footer.svelte`, rendered on every page from `+layout.svelte`: Instagram and email only (no name, no copyright line). Hidden in print.
 - **Shared styles**: `.btn` pill button (`.btn-primary` for the filled main action) and `--text` / `--text-soft` colors live in `src/app.css`
 - **SEO**: every page renders `<Seo title description />` (`src/lib/Seo.svelte`) for `<title>`, description, canonical, and Open Graph / Twitter tags. The share image is `static/og-image.jpg` (1200×630, cropped from the portrait).
 - **Sitemap & structured data**: `src/routes/sitemap.xml/+server.ts` prerenders `/sitemap.xml` (listed in `static/robots.txt`). `src/lib/schema.ts` holds schema.org JSON-LD (a `Person` for Ting-Chen, a `Service` for lessons), rendered in `<svelte:head>` on the home and Educator pages. Only add facts the site already states.
