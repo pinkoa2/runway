@@ -3,6 +3,9 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+	// Listen on the LAN at fixed ports so the site can be checked from a phone on the same wifi.
+	server: { host: true, port: 5173, strictPort: true },
+	preview: { host: true, port: 4173, strictPort: true },
 	resolve: {
 		mainFields: ['module', 'browser', 'main']
 	},
